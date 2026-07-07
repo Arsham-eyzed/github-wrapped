@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub Wrapped — a shareable stats card for any GitHub profile</title>
+<meta name="description" content="Paste a GitHub username, get a shareable stats card: stars, streak, top language, recent activity.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%E2%9C%A8</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="intro">
+      <h1>GitHub Wrapped</h1>
+      <p class="tagline">Paste any GitHub username. Get a shareable stats card — no login, nothing stored.</p>
+    </header>
+
+    <form id="lookup-form" class="lookup" autocomplete="off">
+      <span class="at">github.com/</span>
+      <input id="username-input" type="text" placeholder="octocat" aria-label="GitHub username" required>
+      <button type="submit" id="generate-btn">Generate</button>
+    </form>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <section id="result" class="result" hidden>
+      <canvas id="card-canvas" width="1200" height="630"></canvas>
+      <div class="actions">
+        <button id="download-btn" type="button">Download PNG</button>
+        <button id="copy-link-btn" type="button">Copy shareable link</button>
+        <a id="share-x-btn" target="_blank" rel="noopener">Share on X</a>
+      </div>
+      <p class="disclaimer" id="disclaimer"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Built on the public GitHub REST API, runs entirely in your browser — no
+       backend, nothing about you is stored anywhere.
+       <a href="https://github.com/Arsham-eyzed/github-wrapped" target="_blank" rel="noopener">Source on GitHub</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
